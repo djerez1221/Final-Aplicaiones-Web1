@@ -1,0 +1,39 @@
+# CI/CD de Casaca 10: prueba el código y, si pasa, publica el sitio en GitHub Pages
+name: CI/CD Casaca 10
+
+# Se ejecuta cada vez que se suben cambios a la rama main
+on:
+  push:
+    branches: [main]
+
+# Permisos necesarios para publicar en GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  # CI: ejecuta las pruebas unitarias
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: node --test
+
+  # CD: publica el sitio solo si las pruebas pasaron
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .
+      - id: publicacion
+        uses: actions/deploy-pages@v5
