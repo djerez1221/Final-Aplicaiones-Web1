@@ -11,11 +11,46 @@ function renderizarCatalogo(contenedor, productos) {
             <p class="tarjeta-producto__detalle">Tipo: ${producto.tipo}</p>
             <p class="tarjeta-producto__detalle">Talles: ${producto.talles.join(', ')}</p>
             <p class="tarjeta-producto__precio">$ ${producto.precio}</p>
+            <label for="talle-${producto.id}">Elegí tu talle</label>
+            <select class="tarjeta-producto__talle" id="talle-${producto.id}">
+                ${producto.talles.map((talle) => `<option value="${talle}">${talle}</option>`).join('')}
+            </select>
+            <button class="boton boton--principal boton-agregar" type="button" data-id="${producto.id}">
+                Agregar al carrito
+            </button>
         </article>
         `
     })
 
     contenedor.innerHTML = productosHTML
+}
+
+// Arma la lista del carrito con el nombre, talle, cantidad y subtotal de cada ítem
+function renderizarCarrito(contenedor, carrito, productos) {
+    if (carrito.length === 0) {
+        contenedor.innerHTML = '<li class="carrito__vacio">Todavía no agregaste remeras.</li>'
+        return
+    }
+
+    let carritoHTML = ''
+
+    carrito.forEach((item) => {
+        const producto = productos.find((producto) => producto.id === item.id)
+        if (producto) {
+            carritoHTML += `
+            <li class="carrito__item">
+                <span>${producto.nombre} - Talle ${item.talle} - x${item.cantidad}</span>
+                <span>$ ${producto.precio * item.cantidad}</span>
+                <button class="boton boton--secundario boton-quitar" type="button"
+                    data-id="${item.id}" data-talle="${item.talle}">
+                    Quitar
+                </button>
+            </li>
+            `
+        }
+    })
+
+    contenedor.innerHTML = carritoHTML
 }
 
 // Devuelve solo las remeras que cumplen con los filtros elegidos
@@ -42,4 +77,4 @@ function filtrarProductos(productos, filtros) {
     })
 }
 
-export { renderizarCatalogo, filtrarProductos }
+export { renderizarCatalogo, filtrarProductos, renderizarCarrito }

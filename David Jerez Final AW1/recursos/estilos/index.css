@@ -297,6 +297,11 @@ iframe {
     color: var(--color-primario);
 }
 
+/* Selector de talle de cada remera */
+.tarjeta-producto__talle {
+    margin: 4px 0 12px;
+}
+
 /* Carrito (catalogo.html) */
 .carrito {
     padding: var(--espacio);
@@ -309,6 +314,17 @@ iframe {
     margin: 0;
     padding: 0;
     list-style: none;
+}
+
+/* Cada remera agregada (la crea funciones.js) */
+.carrito__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #d9d9d9;
 }
 
 .carrito__vacio {
