@@ -23,7 +23,12 @@ const textoConfirmacion = document.getElementById('texto-confirmacion')
 
 // Muestra la lista de remeras, o un aviso si no quedó ninguna
 function mostrarProductos(lista) {
-    resultados.textContent = lista.length + ' remeras encontradas'
+    // Usamos singular o plural según la cantidad
+    if (lista.length === 1) {
+        resultados.textContent = '1 remera encontrada'
+    } else {
+        resultados.textContent = lista.length + ' remeras encontradas'
+    }
 
     if (lista.length === 0) {
         contenedorProductos.innerHTML = '<p class="mensaje">No hay remeras con esos filtros.</p>'
