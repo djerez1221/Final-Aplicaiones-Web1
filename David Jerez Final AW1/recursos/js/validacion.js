@@ -50,3 +50,42 @@ export function validarDireccion(valor, entrega) {
     }
     return ''
 }
+
+// Validaciones del formulario de contacto
+
+// El email tiene que tener una @ y un punto después de la @
+export function validarEmail(valor) {
+    const email = valor.trim()
+    if (email === '') {
+        return 'Ingresá tu correo electrónico.'
+    }
+
+    const posicionArroba = email.indexOf('@')
+    const posicionPunto = email.lastIndexOf('.')
+
+    if (email.includes(' ') || posicionArroba < 1 || posicionPunto < posicionArroba + 2 || posicionPunto === email.length - 1) {
+        return 'Ingresá un correo válido, por ejemplo nombre@correo.com.'
+    }
+    return ''
+}
+
+export function validarMotivo(valor) {
+    if (valor === '') {
+        return 'Elegí el motivo de tu consulta.'
+    }
+    return ''
+}
+
+export function validarMensaje(valor) {
+    const mensaje = valor.trim()
+    if (mensaje === '') {
+        return 'Escribí tu mensaje.'
+    }
+    if (mensaje.length < 10) {
+        return 'El mensaje debe tener al menos 10 caracteres.'
+    }
+    if (mensaje.length > 500) {
+        return 'El mensaje no puede superar los 500 caracteres.'
+    }
+    return ''
+}
