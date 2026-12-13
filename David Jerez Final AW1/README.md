@@ -42,6 +42,7 @@ recursos/
         productos.json      Las 12 remeras de la tienda
     estilos/
         index.css           Estilos de las 3 páginas
+    imagenes/               Logo, portada y fotos de las 12 remeras
     js/
         config.js           Constantes: ruta del JSON, clave del carrito y número de WhatsApp
         productos.js        obtenerDatos(url): fetch con try/catch
@@ -69,6 +70,12 @@ Al tocar "Finalizar compra" se abre un `<dialog>` donde se piden el nombre, el t
 El formulario de contacto funciona parecido: valida los datos, manda la consulta por WhatsApp y muestra un mensaje de agradecimiento.
 
 El diseño es mobile first, con media queries para tablet y escritorio, y las clases están nombradas con BEM.
+
+## Imágenes
+
+Las fotos de las camisetas son de las tiendas adidas Argentina, Nike, Solo Deportes y República de Alberdi, y las uso solo con fines educativos. El logo de Casaca 10 lo hice yo.
+
+La foto de la portada es del Estadio Mario Alberto Kempes, tomada por Alepizarro32. La saqué de [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Estadio_Mario_Alberto_Kempes_en_el_entretiempo_de_Belgrano_-_River.jpg) y tiene licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 ## Temas de la materia que usé
 

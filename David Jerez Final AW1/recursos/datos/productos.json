@@ -27,7 +27,7 @@
     "equipo": "Talleres",
     "liga": "argentina",
     "tipo": "alternativa",
-    "descripcion": "Camiseta alternativa gris con detalles en azul.",
+    "descripcion": "Camiseta alternativa azul oscuro con detalles blancos.",
     "talles": ["M", "L", "XL"],
     "precio": 70000,
     "imagen": "./recursos/imagenes/talleres-alternativa.webp"
@@ -71,7 +71,7 @@
     "equipo": "Real Madrid",
     "liga": "espana",
     "tipo": "local",
-    "descripcion": "Camiseta blanca clásica con detalles dorados.",
+    "descripcion": "Camiseta blanca clásica con detalles verdes.",
     "talles": ["S", "M", "L", "XL", "XXL"],
     "precio": 98000,
     "imagen": "./recursos/imagenes/real-madrid-local.webp"
@@ -82,7 +82,7 @@
     "equipo": "Barcelona",
     "liga": "espana",
     "tipo": "visitante",
-    "descripcion": "Camiseta suplente amarilla con franjas azulgranas.",
+    "descripcion": "Camiseta suplente coral con detalles azul oscuro.",
     "talles": ["S", "M", "L"],
     "precio": 96000,
     "imagen": "./recursos/imagenes/barcelona-visitante.webp"
@@ -93,7 +93,7 @@
     "equipo": "Inter de Milán",
     "liga": "italia",
     "tipo": "alternativa",
-    "descripcion": "Tercera camiseta negra con detalles celestes.",
+    "descripcion": "Camiseta alternativa blanca con dibujos azules.",
     "talles": ["M", "L", "XL"],
     "precio": 90000,
     "imagen": "./recursos/imagenes/inter-alternativa.webp"
@@ -115,7 +115,7 @@
     "equipo": "Argentina",
     "liga": "selecciones",
     "tipo": "visitante",
-    "descripcion": "Camiseta suplente azul oscuro con detalles celestes.",
+    "descripcion": "Camiseta suplente negra con dibujos azules.",
     "talles": ["S", "M", "L", "XL"],
     "precio": 105000,
     "imagen": "./recursos/imagenes/argentina-visitante.webp"
