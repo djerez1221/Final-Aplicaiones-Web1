@@ -93,6 +93,12 @@ iframe {
     background-color: var(--color-fondo);
 }
 
+/* Botón deshabilitado (por ejemplo "Finalizar compra" con el carrito vacío) */
+.boton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
 .boton:focus-visible,
 .navegacion__enlace:focus-visible {
     outline: 3px solid var(--color-acento);
