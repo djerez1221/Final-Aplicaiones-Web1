@@ -264,6 +264,39 @@ iframe {
     gap: var(--espacio);
 }
 
+/* Tarjeta de cada remera (la crea funciones.js) */
+.tarjeta-producto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: var(--espacio);
+    background-color: var(--color-blanco);
+    border: 1px solid #d9d9d9;
+    border-radius: var(--borde-redondeado);
+}
+
+.tarjeta-producto__imagen {
+    width: 100%;
+    border-radius: var(--borde-redondeado);
+}
+
+.tarjeta-producto__titulo {
+    margin: 10px 0 4px;
+    font-size: 1.1rem;
+}
+
+.tarjeta-producto__detalle {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.tarjeta-producto__precio {
+    margin: 8px 0 0;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--color-primario);
+}
+
 /* Carrito (catalogo.html) */
 .carrito {
     padding: var(--espacio);
@@ -414,6 +447,11 @@ textarea {
         flex: 1 1 150px;
     }
 
+    /* Dos tarjetas por fila */
+    .tarjeta-producto {
+        width: calc(50% - var(--espacio));
+    }
+
     .pie__lista {
         flex-direction: row;
         justify-content: center;
@@ -426,5 +464,10 @@ textarea {
     .contenido__titulo,
     .portada__titulo {
         font-size: 3rem;
+    }
+
+    /* Tres tarjetas por fila */
+    .tarjeta-producto {
+        width: calc(33.33% - var(--espacio));
     }
 }
