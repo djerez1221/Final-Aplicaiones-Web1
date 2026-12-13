@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto de Casaca 10: hacenos tu consulta sobre remeras, talles y pedidos.">
+    <title>Casaca 10 - Contacto</title>
+    <link rel="stylesheet" href="./recursos/estilos/index.css">
+    <script src="./recursos/js/menu.js" defer></script>
+    <script type="module" src="./recursos/js/contador.js"></script>
+    <script type="module" src="./recursos/js/contacto.js"></script>
+</head>
+
+<body>
+    <!-- Encabezado: logo, botón del menú móvil y navegación -->
+    <header class="encabezado">
+        <a class="encabezado__logo" href="./index.html" aria-label="Ir al inicio">
+            <img src="./recursos/imagenes/logo.png" alt="Logo de Casaca 10" width="60" height="60">
+        </a>
+        <button class="encabezado__boton-menu" type="button" aria-controls="menu-principal" aria-expanded="false">
+            Menú
+        </button>
+        <nav class="navegacion" id="menu-principal" aria-label="Menú principal">
+            <a class="navegacion__enlace" href="./index.html">
+                Inicio
+            </a>
+            <a class="navegacion__enlace" href="./catalogo.html">
+                Catálogo
+            </a>
+            <a class="navegacion__enlace navegacion__enlace--activo" href="./contacto.html" aria-current="page">
+                Contacto
+            </a>
+            <a class="navegacion__enlace navegacion__enlace--carrito" href="./catalogo.html#carrito">
+                Carrito (<span id="contador-carrito" aria-live="polite">0</span>)
+            </a>
+        </nav>
+    </header>
+
+    <main class="contenido">
+        <h1 class="contenido__titulo">Contacto</h1>
+
+        <!-- Formulario de consultas -->
+        <section class="seccion" aria-labelledby="titulo-formulario">
+            <h2 class="seccion__titulo" id="titulo-formulario">Escribinos</h2>
+            <p class="seccion__texto">
+                ¿Tenés dudas sobre un talle, un modelo o tu pedido? Completá el formulario
+                y te respondemos por WhatsApp.
+            </p>
+
+            <form class="formulario" id="form-contacto" novalidate>
+                <div class="formulario__campo">
+                    <label for="contacto-nombre">Nombre y apellido</label>
+                    <input type="text" name="nombre" id="contacto-nombre" required minlength="3" maxlength="60"
+                        autocomplete="name" aria-describedby="error-contacto-nombre">
+                    <p class="formulario__error" id="error-contacto-nombre"></p>
+                </div>
+
+                <div class="formulario__campo">
+                    <label for="contacto-email">Correo electrónico</label>
+                    <input type="email" name="email" id="contacto-email" required placeholder="nombre@correo.com"
+                        autocomplete="email" aria-describedby="error-contacto-email">
+                    <p class="formulario__error" id="error-contacto-email"></p>
+                </div>
+
+                <div class="formulario__campo">
+                    <label for="contacto-motivo">Motivo</label>
+                    <select name="motivo" id="contacto-motivo" required aria-describedby="error-contacto-motivo">
+                        <option value="">Elegí un motivo</option>
+                        <option value="talles">Consulta de talles</option>
+                        <option value="stock">Consulta de stock</option>
+                        <option value="pedido">Estado de mi pedido</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <p class="formulario__error" id="error-contacto-motivo"></p>
+                </div>
+
+                <div class="formulario__campo">
+                    <label for="contacto-mensaje">Mensaje</label>
+                    <textarea name="mensaje" id="contacto-mensaje" rows="5" required minlength="10" maxlength="500"
+                        aria-describedby="error-contacto-mensaje"></textarea>
+                    <p class="formulario__error" id="error-contacto-mensaje"></p>
+                </div>
+
+                <div class="formulario__botones">
+                    <button class="boton boton--secundario" type="reset">Limpiar</button>
+                    <button class="boton boton--principal" type="submit">Enviar por WhatsApp</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Ubicación del local -->
+        <section class="seccion" aria-labelledby="titulo-ubicacion">
+            <h2 class="seccion__titulo" id="titulo-ubicacion">Dónde estamos</h2>
+            <p class="seccion__texto">Av. Colón 1234 - Córdoba. Lunes a sábados de 9 a 20 h.</p>
+            <iframe class="seccion__mapa" src="https://www.google.com/maps?q=Av.+Colon+1234,+Cordoba&output=embed"
+                width="600" height="400" style="border:0;" title="Mapa con la ubicación de Casaca 10"
+                loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </section>
+
+        <!-- Ventana de notificación de envío -->
+        <dialog class="dialogo" id="dialogo-contacto" aria-labelledby="titulo-dialogo-contacto">
+            <h2 class="dialogo__titulo" id="titulo-dialogo-contacto">¡Consulta enviada!</h2>
+            <p class="dialogo__texto" id="texto-dialogo-contacto"></p>
+            <form method="dialog">
+                <button class="boton boton--principal">Cerrar</button>
+            </form>
+        </dialog>
+    </main>
+
+    <!-- Pie de página: redes, dirección y WhatsApp -->
+    <footer class="pie">
+        <ul class="pie__lista">
+            <li class="pie__item">
+                <a class="pie__enlace" href="https://instagram.com/casaca10_ok" target="_blank" rel="noopener noreferrer">
+                    @casaca10_ok
+                </a>
+            </li>
+            <li class="pie__item">
+                Av. Colón 1234 - Córdoba
+            </li>
+            <li class="pie__item">
+                <a class="pie__enlace pie__enlace--whatsapp" href="https://wa.me/5492513112442"
+                    aria-label="Escribinos por WhatsApp" target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+            </li>
+        </ul>
+        <p class="pie__derechos">© 2026 Casaca 10 - Todos los derechos reservados</p>
+    </footer>
+</body>
+
+</html>
